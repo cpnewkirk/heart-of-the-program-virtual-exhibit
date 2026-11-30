@@ -977,20 +977,24 @@
  }
 
  .partner-brand {
-   display: inline-flex;
-   align-items: center;
-   gap: 1rem;
-   color: #fff;
-   text-decoration: none;
-   font-size: 1.2rem;
-   font-weight: 700;
+   display: inline-block;
+   background: #fbfaf9;
+   /* approximately the logo's own off-white */
+   border-radius: 4px;
+   line-height: 0;
  }
 
  .partner-brand-logo {
-   width: 64px;
-   height: 64px;
-   object-fit: contain;
-   flex-shrink: 0;
+   display: block;
+   width: 300px;
+   max-width: 100%;
+   height: auto;
+   border-radius: inherit;
+ }
+
+ .partner-brand:focus-visible {
+   outline: 2px solid currentColor;
+   outline-offset: 4px;
  }
 
  .partner-brand:hover span {

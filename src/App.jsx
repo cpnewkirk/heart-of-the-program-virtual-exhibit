@@ -4,7 +4,7 @@ import minorityEngineering from "./assets/minority-engineering-program.png";
 import multiculturalEngineering from "./assets/multicultural-engineering-program.jpg";
 import diversityInclusion from "./assets/diversity-inclusion-office.jpg";
 import heartOfProgramHorizontalLogo from "./assets/heart-of-the-program-horizontal-logo.png";
-import livingArchiveLabsLogo from "./assets/living-archive-labs-logo.png";
+import livingArchiveLabsLogo from "./assets/living-archive-labs-logo.jpg";
 
 // Replace these values before publishing.
 const ARTIFACT_ARCHIVE_URL = "https://drive.google.com/drive/folders/1eJKaJn6LhmDDtKEmRfM23CXBATjiM865?usp=sharing";
@@ -269,14 +269,12 @@ function Footer() {
             href="https://www.livingarchivelabs.com/"
             target="_blank"
             rel="noreferrer"
-            aria-label="Visit Living Archive Labs"
           >
             <img
               src={livingArchiveLabsLogo}
-              alt=""
+              alt="Living Archive Labs"
               className="partner-brand-logo"
             />
-            <span>Living Archive Labs</span>
           </a>
           <p>Creative technology and digital storytelling support for community history and public access.</p>
         </div>
