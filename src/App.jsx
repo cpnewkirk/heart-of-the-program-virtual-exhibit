@@ -87,8 +87,8 @@ function Header({ givePage }) {
   const home = givePage ? "./" : "";
   const links = [
     ["About", `${home}#about`],
-    ["The story", `${home}#history`],
-    ["Collection", `${home}#collection`],
+    ["The Story", `${home}#history`],
+    ["Collection", `${home}#archive`],
     ["Volunteer", `${home}#volunteer`],
     ["Contact", `${home}#contact`],
     ["Give", "?page=give", "nav-cta"]
@@ -112,7 +112,7 @@ function Hero() {
   return (
     <section className="hero" id="top">
       <div className="hero-copy">
-        <p className="eyebrow">An independent community history project.</p>
+        <p className="eyebrow">An independent community history project at the University of Oklahoma</p>
         <h1>The people behind the <em>program.</em></h1>
         <p className="hero-lede">An alumni-led effort to preserve the history and experiences of the people who shaped generations of engineering at the University of Oklahoma.</p>
         <div className="hero-actions">
@@ -146,33 +146,42 @@ function About() {
   );
 }
 
-function ChapterCard({ chapter, reverse }) {
+function ChapterCard({ chapter, index }) {
   return (
-    <article className={`generation-card ${reverse ? "reverse" : ""}`} id={chapter.id}>
-      <figure className={`generation-photo ${chapter.id === "minority-engineering" ? "photo-archive" : ""}`}>
-        <img src={chapter.image} alt={chapter.alt} loading="lazy" />
-        <figcaption>{chapter.caption}</figcaption>
-      </figure>
-      <div className="generation-copy">
-        <p className="eyebrow">{chapter.date}</p>
-        <h3>{chapter.title}</h3>
-        {chapter.paragraphs.map((paragraph) => <p className="chapter-paragraph" key={paragraph}>{paragraph}</p>)}
-        {chapter.quotes?.length > 0 && <div className={`chapter-quotes ${chapter.quotes.length > 1 ? "has-multiple" : ""}`}>
-          <p className="chapter-quotes-label">In their words</p>
-          <div className="chapter-quotes-grid">
-            {chapter.quotes.map((quote, quoteIndex) => <figure className="chapter-quote" key={`${quote.attribution}-${quoteIndex}`}>
-              <span className="chapter-quote-mark" aria-hidden="true">“</span>
-              <blockquote><p>{quote.text}</p></blockquote>
-              <figcaption><cite>{quote.attribution}</cite></figcaption>
-            </figure>)}
+    <details className="generation-accordion" id={chapter.id}>
+      <summary className="generation-summary">
+        <span className="generation-index">{String(index + 1).padStart(2, "0")}</span>
+        <span className="generation-summary-copy">
+          {chapter.date && <span className="generation-date">{chapter.date}</span>}
+          <span className="generation-title">{chapter.title}</span>
+          <span className="generation-description">{chapter.paragraphs[0]}</span>
+        </span>
+        <span className="generation-toggle" aria-hidden="true"><span></span></span>
+      </summary>
+      <div className={`generation-expanded ${index % 2 === 1 ? "reverse" : ""}`}>
+        <div className="generation-copy">
+          <figure className={`generation-photo ${chapter.id === "minority-engineering" ? "photo-archive" : ""}`}>
+            <img src={chapter.image} alt={chapter.alt} loading="lazy" />
+            <figcaption>{chapter.caption}</figcaption>
+          </figure>
+          {chapter.paragraphs.map((paragraph, paragraphIndex) => <p className="chapter-paragraph" key={paragraphIndex}>{paragraph}</p>)}
+          {chapter.quotes?.length > 0 && <div className={`chapter-quotes ${chapter.quotes.length > 1 ? "has-multiple" : ""}`}>
+            <p className="chapter-quotes-label">In their words</p>
+            <div className="chapter-quotes-grid">
+              {chapter.quotes.map((quote, quoteIndex) => <figure className="chapter-quote" key={`${quote.attribution}-${quoteIndex}`}>
+                <span className="chapter-quote-mark" aria-hidden="true">“</span>
+                <blockquote><p>{quote.text}</p></blockquote>
+                <figcaption><cite>{quote.attribution}</cite></figcaption>
+              </figure>)}
+            </div>
+          </div>}
+          <div className="chapter-sources">
+            <span>Sources</span>
+            <ul>{chapter.sources.map((source) => <li key={source.label}><ExternalLink href={source.href}>{source.label} ↗</ExternalLink></li>)}</ul>
           </div>
-        </div>}
-        <div className="chapter-sources">
-          <span>Sources</span>
-          <ul>{chapter.sources.map((source) => <li key={source.label}><ExternalLink href={source.href}>{source.label} ↗</ExternalLink></li>)}</ul>
         </div>
       </div>
-    </article>
+    </details>
   );
 }
 
@@ -184,14 +193,14 @@ function History() {
           <div><p className="section-kicker">The story</p><h2>Four eras. <em>One continuing history.</em></h2></div>
           <p>The names and structure changed over time. These chapters follow the documented history of the office and the people who carried its work forward.</p>
         </div>
-        <div className="generation-list">{chapters.map((chapter, index) => <ChapterCard key={chapter.id} chapter={chapter} reverse={index % 2 === 1} />)}</div>
+        <div className="generation-list">{chapters.map((chapter, index) => <ChapterCard key={chapter.id} chapter={chapter} index={index} />)}</div>
       </div>
     </section>
   );
 }
 
 function ArchiveCta() {
-  return <section className="archive-cta-section" id="collection"><div className="section-wrap archive-cta-inner"><div><p className="eyebrow">Explore the collection</p><h2>Go beyond the photographs.</h2><p>Browse documents, photographs, and materials that help tell this community's story.</p></div><ExternalLink href={ARTIFACT_ARCHIVE_URL} className="button button-light">Explore the artifact archive ↗</ExternalLink></div></section>;
+  return <section className="archive-cta-section" id="archive"><div className="section-wrap archive-cta-inner"><div><p className="eyebrow">Explore the collection</p><h2>Go beyond the photographs.</h2><p>Browse documents, photographs, and materials that help tell this community's story.</p></div><ExternalLink href={ARTIFACT_ARCHIVE_URL} className="button button-light">Explore the artifact archive ↗</ExternalLink></div></section>;
 }
 
 
@@ -205,19 +214,45 @@ function SocialLinks() {
 
 function GetInvolved() {
   return (
-    <section className="get-involved-section" id="volunteer">
-      <div className="section-wrap">
-        <p className="section-kicker">Get involved</p>
-        <h2>Help preserve the <em>whole story.</em></h2>
-        <p className="involved-lede">Were you part of this community, have materials to share, or want to lend a hand? We welcome memories, photographs and documents, interview participation, and help with research, production, and outreach.</p>
-        <div className="involved-actions">
-          <ExternalLink href={LINKS.volunteer} className="button button-dark">Share your story or get involved ↗</ExternalLink>
-          <ExternalLink href={GET_INVOLVED_PDF} className="text-link">Read the project guide (PDF) ↓</ExternalLink>
+    <>
+      <section className="get-involved-section" id="volunteer">
+        <div className="section-wrap">
+          <div className="involved-intro">
+            <p className="section-kicker">Get involved</p>
+            <h2>Help preserve the <em>whole story.</em></h2>
+            <p className="involved-lede">Have a story, photograph, or memory to share? Or would you like to help with the research, interviews, or documentary? We would love to hear from you.</p>
+          </div>
+          <div className="involvement-paths">
+            <article className="involvement-path">
+              <h3>Share your story</h3>
+              <p>Share a memory, photograph, document, or the story of someone who helped shape the program.</p>
+            </article>
+            <article className="involvement-path">
+              <h3>Volunteer your time</h3>
+              <p>Help with interviews, archival research, organizing materials, documentary production, or alumni outreach.</p>
+            </article>
+          </div>
+          <div className="involved-actions">
+            <ExternalLink href={LINKS.volunteer} className="button button-dark">Share your story or get involved ↗</ExternalLink>
+            <ExternalLink href={GET_INVOLVED_PDF} className="text-link">Read the project guide (PDF) ↓</ExternalLink>
+          </div>
+          <p className="small-note">Please keep original photographs and documents safe. We will coordinate with you before collecting any materials.</p>
         </div>
-        <p className="small-note">If you have original photographs or documents, please keep them safe and hold on to them until a team member has been in touch.</p>
-        <div className="contact-block" id="contact"><div><p className="section-kicker">Get in touch</p><h3>Have a question?</h3><p>Reach the Heart of the Program team directly by email.</p></div><div className="contact-actions"><a className="button button-outline" href="mailto:heartoftheprogram@gmail.com">heartoftheprogram@gmail.com ↗</a><SocialLinks /></div></div>
-      </div>
-    </section>
+      </section>
+      <section className="contact-section" id="contact">
+        <div className="section-wrap contact-inner">
+          <div className="contact-copy">
+            <p className="section-kicker">Get in touch</p>
+            <h2>Let's keep the <em>conversation going.</em></h2>
+            <p>Have a question, want to collaborate, or know someone whose story should be part of this project? Reach out to the team.</p>
+          </div>
+          <div className="contact-actions">
+            <a className="button button-outline" href="mailto:heartoftheprogram@gmail.com">Email the project ↗</a>
+            <SocialLinks />
+          </div>
+        </div>
+      </section>
+    </>
   );
 }
 
@@ -225,7 +260,7 @@ function GivePage() {
   const [group, setGroup] = useState("alumni");
   return (
     <main className="give-page" id="main">
-      <section className="give-hero"><div className="section-wrap"><p className="section-kicker">Give</p><h1>Help preserve the <em>stories that shaped us.</em></h1><p>Every contribution helps support interviews, archival preservation, documentary production, and a lasting public record of OU Engineering's community.</p>{DONATE_URL ? <ExternalLink href={DONATE_URL} className="button button-light">Give to the project ↗</ExternalLink> : <p className="giving-note">Online giving details will be shared here when the project’s giving arrangements are finalized.</p>}</div></section>
+      <section className="give-hero"><div className="section-wrap"><p className="section-kicker">Give</p><h1>Help preserve the <em>stories that shaped us.</em></h1><p>Every contribution helps support interviews, archival preservation, documentary production, and a lasting public record of OU Engineering's community.</p>{DONATE_URL ? <ExternalLink href={DONATE_URL} className="button button-light">Give to the project ↗</ExternalLink> : <div className="giving-note"><strong>Giving details are being finalized.</strong><span>Online giving information will be shared here once arrangements are in place.</span></div>}</div></section>
       <section className="giving-content section-wrap"><h2>Ways to give</h2><p>Recognition opportunities are outlined below for alumni and organizational supporters.</p><div className="toggle" role="group" aria-label="Choose giving type">{Object.entries(giving).map(([key, value]) => <button type="button" key={key} aria-pressed={group === key} onClick={() => setGroup(key)}>{value.label}</button>)}</div><div className="tiers">{giving[group].tiers.map(([amount, name, description]) => <article className="tier" key={name}><p className="tier-amount">{amount}</p><h3>{name}</h3><p>{description}</p></article>)}</div><p className="small-note">Recognition and screening opportunities are subject to final production, website, and distribution plans. Screening invitations and organizational arrangements will be coordinated closer to the documentary’s release.</p><div className="give-return"><a className="text-link" href="./#about">← Return to the project</a></div></section>
     </main>
   );
