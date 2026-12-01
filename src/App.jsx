@@ -266,16 +266,41 @@ function GivePage() {
   );
 }
 
-function Footer() {
+function Footer({ givePage }) {
+  const home = givePage ? "./" : "";
   return (
     <footer className="site-footer">
-      <div className="footer-main"><div className="footer-project"><img className="footer-project-logo" src={heartOfProgramHorizontalLogo} alt="Heart of the Program: Stories, Legacy, Community" /><p>An alumni-led effort to preserve the history and experiences of engineering communities at the University of Oklahoma.</p></div><div className="footer-partner"><span className="partner-label">Project partner</span><a className="partner-brand" href="https://www.livingarchivelabs.com/" target="_blank" rel="noreferrer"><img src={livingArchiveLabsLogo} alt="Living Archive Labs" className="partner-brand-logo" /></a><p>Creative technology and digital storytelling support for community history and public access.</p></div></div>
-      <div className="footer-bottom"><p className="independence-note">Heart of the Program is independently produced and is not an official University of Oklahoma website or publication.</p><a href="#top">Back to top ↑</a></div>
+      <div className="footer-main">
+        <div className="footer-project">
+          <p>An alumni-led effort to preserve the history and experiences of engineering communities at the University of Oklahoma.</p>
+          <div className="footer-partner">
+            <span className="partner-label">Project partner</span>
+            <a className="partner-brand" href="https://www.livingarchivelabs.com/" target="_blank" rel="noreferrer"><img src={livingArchiveLabsLogo} alt="Living Archive Labs" className="partner-brand-logo" /></a>
+            <p>Creative technology and digital storytelling support for community history and public access.</p>
+          </div>
+        </div>
+        <nav className="footer-nav" aria-label="Explore">
+          <h2>Explore</h2>
+          <a href={`${home}#about`}>About</a>
+          <a href={`${home}#history`}>The Story</a>
+          <a href={`${home}#archive`}>Collection</a>
+          <a href={`${home}#volunteer`}>Get Involved</a>
+        </nav>
+        <nav className="footer-nav" aria-label="Connect">
+          <h2>Connect</h2>
+          <a href={`${home}#contact`}>Contact</a>
+          <a href="?page=give">Give</a>
+          <a href={LINKS.instagram} target="_blank" rel="noreferrer">Instagram ↗</a>
+          <a href={LINKS.facebook} target="_blank" rel="noreferrer">Facebook ↗</a>
+          <a href={LINKS.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>
+        </nav>
+      </div>
+      <div className="footer-bottom"><p className="independence-note">Heart of the Program is independently produced and is not an official University of Oklahoma website or publication.</p><a href={givePage ? "./#top" : "#top"}>Back to top ↑</a></div>
     </footer>
   );
 }
 
 export default function App() {
   const givePage = new URLSearchParams(window.location.search).get("page") === "give";
-  return <><a className="skip-link" href="#main">Skip to content</a><Header givePage={givePage} />{givePage ? <GivePage /> : <main id="main"><Hero /><About /><History /><ArchiveCta /><GetInvolved /></main>}<Footer /></>;
+  return <><a className="skip-link" href="#main">Skip to content</a><Header givePage={givePage} />{givePage ? <GivePage /> : <main id="main"><Hero /><About /><History /><ArchiveCta /><GetInvolved /></main>}<Footer givePage={givePage} /></>;
 }

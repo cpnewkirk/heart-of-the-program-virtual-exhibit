@@ -804,15 +804,6 @@
    padding-bottom: 2.5rem;
  }
 
- .footer-project-logo {
-   display: block;
-   width: min(100%, 360px);
-   max-height: 100px;
-   object-fit: contain;
-   object-position: left center;
-   margin-bottom: 1.25rem;
- }
-
  .footer-project p,
  .footer-partner p {
    max-width: 440px;
@@ -860,10 +851,6 @@
    .footer-main {
      grid-template-columns: 1fr;
      gap: 2rem;
-   }
-
-   .footer-project-logo {
-     max-height: 84px;
    }
  }
 
@@ -959,7 +946,6 @@
 
 /* Footer: two equal logos side by side, rounded */
 .footer-main { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.footer-project-logo,
 .partner-brand-logo { width: min(300px, 100%); height: auto; max-height: none; border-radius: 12px; }
 .partner-brand { width: min(300px, 100%); border-radius: 12px; }
 .partner-brand .partner-brand-logo { width: 100%; }
@@ -1256,3 +1242,26 @@ button.button:disabled { opacity: .6; cursor: not-allowed; transform: none; }
 .contact-section .contact-actions { gap: 1.4rem; }
 .contact-section .contact-actions > .button { align-self: flex-start; }
 @media (max-width: 800px) { .involvement-paths { grid-template-columns: 1fr; gap: .9rem; } .involvement-path { padding: 1.2rem 1.25rem; } .contact-inner { grid-template-columns: 1fr; gap: 1.7rem; } }
+
+
+/* Footer sitemap */
+.footer-main {
+  grid-template-columns: minmax(0, 1.6fr) minmax(120px, .7fr) minmax(120px, .7fr);
+  gap: clamp(2rem, 5vw, 5rem);
+}
+.footer-project { min-width: 0; }
+.footer-partner { margin-top: 1.8rem; }
+.footer-nav { display: flex; flex-direction: column; align-items: flex-start; gap: .7rem; }
+.footer-nav h2 { margin: 0 0 .35rem; color: #fff; font-family: var(--sans); font-size: .76rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.footer-nav a { color: rgba(255,255,255,.78); font-size: .88rem; text-decoration: none; text-underline-offset: 4px; transition: color .2s ease; }
+.footer-nav a:hover, .footer-nav a:focus-visible { color: #fff; text-decoration: underline; }
+@media (max-width: 700px) {
+  .footer-main { grid-template-columns: 1fr 1fr; gap: 2rem 1.5rem; }
+  .footer-project { grid-column: 1 / -1; }
+  .footer-partner { margin-top: 1.5rem; }
+  .footer-bottom { align-items: flex-start; flex-direction: column; }
+}
+@media (max-width: 380px) {
+  .footer-main { grid-template-columns: 1fr; }
+  .footer-project { grid-column: auto; }
+}
